@@ -23,6 +23,8 @@ function send(res, obj, status=200){ res.writeHead(status, {'Content-Type':'appl
 function sendHTML(res, html){ res.writeHead(200, {'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}); res.end(html); }
 let INDEX_HTML = '';
 try{ INDEX_HTML = fs.readFileSync(path.join(__dirname,'index.html'),'utf8'); }catch(e){ INDEX_HTML = '<h1>JR Shortly - index.html missing</h1>'; }
+let ADMIN_HTML = '';
+try{ ADMIN_HTML = fs.readFileSync(path.join(__dirname,'admin.html'),'utf8'); }catch(e){ ADMIN_HTML = '<h1>Admin - admin.html missing</h1>'; }
 async function me(req){
   const h = req.headers['authorization']||'';
   const tok = h.replace('Bearer ','').trim();
@@ -155,6 +157,7 @@ const server = http.createServer(async (req,res)=>{
       if(m.toLowerCase()===ADMIN_EMAIL && !adminPassOk(b.oldPassword)) return send(res,{error:'Wrong old password'});
       u.pass=sha(b.newPassword); save(); return send(res,{ok:true});
     }
+    if(pathn==='/admin'){ return sendHTML(res, ADMIN_HTML); }
     if(pathn==='/'||pathn===''){
       return sendHTML(res, INDEX_HTML);
     }
