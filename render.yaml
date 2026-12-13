@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: jr-shortly
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    disk:
+      name: jr-data
+      mountPath: /opt/render/project/src
+      sizeGB: 1
